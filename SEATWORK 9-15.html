@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple JS Functions</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background-color: #f9f9f9;
+    }
+    h2 {
+      text-align: center;
+    }
+    .box {
+      background: white;
+      padding: 15px;
+      margin: 15px auto;
+      width: 300px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      text-align: center;
+    }
+    button {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 5px;
+      background-color: #4CAF50;
+      color: white;
+      cursor: pointer;
+    }
+    
+    input {
+      padding: 6px;
+      width: 50%;
+      margin-top: 5px;
+    }
+    p {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h2>JavaScript Functions</h2>
+  
+  <!-- 1 -->
+  <div class="box">
+    <h3>1. Change Background Color</h3>
+    <button onclick="changeBackground()">Toggle Background</button>
+  </div>
+
+  <!-- 2 -->
+  <div class="box">
+    <h3>2. Show Alert</h3>
+    <button onclick="showAlert()">Click Me</button>
+  </div>
+
+  <!-- 3 -->
+  <div class="box">
+    <h3>3. Double a Number</h3>
+    <input type="number" id="numInput" placeholder="Enter a number">
+    <br>
+    <button onclick="doubleNumber()">Double It</button>
+    <p id="numResult"></p>
+  </div>
+
+  <!-- 4 -->
+  <div class="box">
+    <h3>4. Reverse Text</h3>
+    <input type="text" id="textInput" placeholder="Enter text">
+    <br>
+    <button onclick="reverseText()">Reverse</button>
+    <p id="textResult"></p>
+  </div>
+  
+  <!-- 5 -->
+  <div class="box">
+    <h3>5. Show Current Time</h3>
+    <button onclick="showTime()">Show Time</button>
+    <p id="timeResult"></p>
+  </div>
+
+  <script>
+    
+    function changeBackground() {
+      document.body.style.backgroundColor =
+        document.body.style.backgroundColor === "lightblue" ? "#f9f9f9" : "lightblue";
+    }
+	
+    function showAlert() {
+      alert("Hello! This is my Seatwork for 9/15.");
+    }
+	
+    function doubleNumber() {
+      let num = document.getElementById("numInput").value;
+      if(num === "") {
+        document.getElementById("numResult").innerText = "Please enter a number.";
+      } else {
+        document.getElementById("numResult").innerText = "Result: " + (num * 2);
+      }
+    }
+
+    function reverseText() {
+      let text = document.getElementById("textInput").value;
+      let reversed = text.split("").reverse().join("");
+      document.getElementById("textResult").innerText = "Reversed: " + reversed;
+    }
+	
+    function showTime() {
+      let now = new Date();
+      document.getElementById("timeResult").innerText = "Current Time: " + now.toLocaleTimeString();
+    }
+  </script>
+</body>
+</html>
